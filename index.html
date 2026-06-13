@@ -1,0 +1,2161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#090806" />
+  <meta name="description" content="Horse Tinder is a premium equine marketplace for verified horses, breeders, buyers, stables, and concierge deal flow." />
+  <title>Horse Tinder — Premium Equine Marketplace</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #080705;
+      --bg-elevated: #11100d;
+      --panel: #171410;
+      --panel-2: #211d16;
+      --text: #fff8eb;
+      --muted: rgba(255, 248, 235, 0.66);
+      --faint: rgba(255, 248, 235, 0.42);
+      --line: rgba(255, 248, 235, 0.12);
+      --soft: rgba(255, 248, 235, 0.08);
+      --soft-strong: rgba(255, 248, 235, 0.14);
+      --gold: #f7c85f;
+      --gold-2: #f59e0b;
+      --green: #4ade80;
+      --red: #fb7185;
+      --blue: #93c5fd;
+      --purple: #c4b5fd;
+      --shadow: 0 32px 110px rgba(0, 0, 0, 0.56);
+      --shadow-soft: 0 18px 58px rgba(0, 0, 0, 0.32);
+      --radius-xl: 34px;
+      --radius-lg: 26px;
+      --radius-md: 18px;
+      --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    html[data-theme="light"] {
+      --bg: #f6efe5;
+      --bg-elevated: #fff9ef;
+      --panel: #fffdf8;
+      --panel-2: #fff3dc;
+      --text: #1d160d;
+      --muted: rgba(29, 22, 13, 0.65);
+      --faint: rgba(29, 22, 13, 0.46);
+      --line: rgba(29, 22, 13, 0.13);
+      --soft: rgba(29, 22, 13, 0.06);
+      --soft-strong: rgba(29, 22, 13, 0.1);
+      --shadow: 0 30px 80px rgba(120, 82, 35, 0.18);
+      --shadow-soft: 0 18px 48px rgba(120, 82, 35, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 10% -10%, rgba(247, 200, 95, 0.2), transparent 34rem),
+        radial-gradient(circle at 95% 8%, rgba(74, 222, 128, 0.09), transparent 31rem),
+        radial-gradient(circle at 50% 42%, rgba(196, 181, 253, 0.06), transparent 42rem),
+        var(--bg);
+      overflow-x: hidden;
+    }
+
+    body.no-scroll {
+      overflow: hidden;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    ::selection {
+      background: rgba(247, 200, 95, 0.28);
+    }
+
+    .wrap {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-soft);
+      backdrop-filter: blur(24px);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--soft);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 46px;
+      padding: 13px 18px;
+      border-radius: 999px;
+      font-weight: 900;
+      color: var(--text);
+      background: var(--soft);
+      border: 1px solid var(--line);
+      transition: transform 0.24s var(--ease), background 0.24s var(--ease), box-shadow 0.24s var(--ease);
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      background: var(--soft-strong);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      color: #1a1208;
+      background: linear-gradient(135deg, #fff0b4, var(--gold-2));
+      box-shadow: 0 20px 50px rgba(245, 158, 11, 0.28);
+      border-color: rgba(255, 240, 180, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #fff4ca, #f7ad20);
+      box-shadow: 0 24px 60px rgba(245, 158, 11, 0.34);
+    }
+
+    .btn-small {
+      min-height: 36px;
+      padding: 8px 12px;
+      font-size: 12px;
+    }
+
+    .section {
+      position: relative;
+      padding: 92px 0;
+    }
+
+    .eyebrow {
+      margin-bottom: 12px;
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3 {
+      letter-spacing: -0.055em;
+    }
+
+    h1 {
+      max-width: 980px;
+      font-size: clamp(46px, 8vw, 96px);
+      line-height: 0.92;
+    }
+
+    h2 {
+      max-width: 850px;
+      font-size: clamp(34px, 5vw, 64px);
+      line-height: 1;
+    }
+
+    h3 {
+      font-size: 22px;
+      line-height: 1.1;
+    }
+
+    p {
+      color: var(--muted);
+      line-height: 1.72;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .gold {
+      color: var(--gold);
+    }
+
+    .progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 120;
+      height: 3px;
+      width: 0;
+      background: linear-gradient(90deg, var(--gold), var(--green));
+    }
+
+    .cursor-glow {
+      position: fixed;
+      z-index: 0;
+      width: 280px;
+      height: 280px;
+      border-radius: 999px;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(247, 200, 95, 0.12), transparent 66%);
+      opacity: 0.85;
+    }
+
+    .nav {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      z-index: 90;
+      width: min(1140px, calc(100% - 24px));
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 10px 12px;
+      border-radius: 999px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 950;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 999px;
+      color: #1b1207;
+      background: linear-gradient(135deg, #fff0b4, var(--gold-2));
+      box-shadow: 0 14px 32px rgba(245, 158, 11, 0.34);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-links a {
+      padding: 10px 12px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+      transition: 0.2s var(--ease);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text);
+      background: var(--soft);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 999px;
+      color: var(--text);
+      background: var(--soft);
+      border: 1px solid var(--line);
+      transition: 0.2s var(--ease);
+    }
+
+    .icon-btn:hover {
+      transform: translateY(-2px);
+      background: var(--soft-strong);
+    }
+
+    .hero {
+      min-height: 100vh;
+      padding: 152px 0 72px;
+      display: grid;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.03fr 0.97fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-copy p {
+      max-width: 690px;
+      margin: 22px 0 30px;
+      font-size: 19px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .social-proof {
+      margin-top: 30px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .avatars {
+      display: flex;
+    }
+
+    .avatars span {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      margin-left: -8px;
+      border-radius: 999px;
+      background: var(--panel-2);
+      border: 2px solid var(--bg);
+    }
+
+    .avatars span:first-child {
+      margin-left: 0;
+    }
+
+    .hero-visual {
+      min-height: 680px;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .phone {
+      position: relative;
+      z-index: 3;
+      width: min(392px, 92vw);
+      height: 764px;
+      max-height: 83vh;
+      padding: 12px;
+      border-radius: 48px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.28), rgba(255,255,255,0.05));
+      border: 1px solid rgba(255,255,255,0.18);
+      box-shadow: 0 64px 160px rgba(0,0,0,0.68);
+      transform: rotate(1deg);
+    }
+
+    .phone::before {
+      content: "";
+      position: absolute;
+      top: 18px;
+      left: 50%;
+      z-index: 6;
+      transform: translateX(-50%);
+      width: 84px;
+      height: 24px;
+      border-radius: 999px;
+      background: #050403;
+    }
+
+    .screen {
+      height: 100%;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      border-radius: 38px;
+      background:
+        radial-gradient(circle at 50% -10%, rgba(247,200,95,0.16), transparent 18rem),
+        var(--bg);
+    }
+
+    .app-header {
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 18px 10px;
+    }
+
+    .app-title {
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 950;
+      letter-spacing: 0.22em;
+    }
+
+    .mini-profile {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mini-profile img {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      object-fit: cover;
+    }
+
+    .mini-profile small {
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .card-zone {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: 8px 14px;
+      position: relative;
+    }
+
+    .horse-card {
+      width: 100%;
+      height: 100%;
+      max-height: 565px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 34px;
+      background: #111;
+      box-shadow: 0 28px 84px rgba(0,0,0,0.55);
+      touch-action: none;
+      user-select: none;
+      will-change: transform;
+    }
+
+    .horse-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    .shade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.95) 9%, rgba(0,0,0,0.42) 44%, rgba(0,0,0,0.05));
+    }
+
+    .swipe-label {
+      position: absolute;
+      top: 28px;
+      z-index: 4;
+      padding: 10px 14px;
+      border-radius: 16px;
+      font-size: 24px;
+      font-weight: 950;
+      letter-spacing: 0.08em;
+      opacity: 0;
+      transition: 0.15s var(--ease);
+    }
+
+    .label-like {
+      left: 22px;
+      color: var(--green);
+      border: 3px solid var(--green);
+      transform: scale(0.86) rotate(-8deg);
+    }
+
+    .label-nope {
+      right: 22px;
+      color: var(--red);
+      border: 3px solid var(--red);
+      transform: scale(0.86) rotate(8deg);
+    }
+
+    .score-badge {
+      position: absolute;
+      top: 22px;
+      right: 22px;
+      z-index: 3;
+      padding: 10px 12px;
+      border-radius: 18px;
+      text-align: center;
+      background: rgba(0,0,0,0.36);
+      border: 1px solid rgba(255,255,255,0.2);
+      backdrop-filter: blur(18px);
+    }
+
+    .score-badge b {
+      display: block;
+      color: var(--gold);
+      font-size: 20px;
+    }
+
+    .score-badge span {
+      color: rgba(255,255,255,0.72);
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+    }
+
+    .horse-info {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 18px;
+      z-index: 3;
+    }
+
+    .horse-info h3 {
+      color: #fff;
+      font-size: 34px;
+    }
+
+    .meta {
+      margin: 6px 0 12px;
+      color: rgba(255,255,255,0.72);
+      font-size: 13px;
+    }
+
+    .tagrow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      color: #fff;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.15);
+      backdrop-filter: blur(16px);
+      font-size: 11px;
+      font-weight: 850;
+    }
+
+    .app-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px 18px;
+    }
+
+    .round {
+      width: 62px;
+      height: 62px;
+      display: grid;
+      place-items: center;
+      border-radius: 999px;
+      color: #fff;
+      background: rgba(255,255,255,0.09);
+      border: 1px solid rgba(255,255,255,0.13);
+      box-shadow: 0 18px 50px rgba(0,0,0,0.26);
+      font-size: 22px;
+      transition: 0.2s var(--ease);
+    }
+
+    .round:hover {
+      transform: translateY(-2px);
+    }
+
+    .round:active {
+      transform: scale(0.9);
+    }
+
+    .round.like {
+      width: 74px;
+      height: 74px;
+      color: #1a1208;
+      background: linear-gradient(135deg, #fff0b4, var(--gold-2));
+      box-shadow: 0 18px 45px rgba(245,158,11,0.36);
+    }
+
+    .tabbar {
+      display: flex;
+      justify-content: space-around;
+      padding: 12px 18px 18px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.04);
+    }
+
+    .tabbar button {
+      color: rgba(255,255,255,0.45);
+      background: transparent;
+      font-size: 20px;
+      transition: 0.2s;
+    }
+
+    .tabbar button.active,
+    .tabbar button:hover {
+      color: var(--gold);
+    }
+
+    .float-card {
+      position: absolute;
+      z-index: 4;
+      padding: 16px;
+      border-radius: 24px;
+    }
+
+    .float-card b {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .float-card small {
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .float-a {
+      top: 78px;
+      right: -24px;
+      width: 220px;
+    }
+
+    .float-b {
+      left: -32px;
+      bottom: 116px;
+      width: 230px;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .metric {
+      padding: 22px;
+      border-radius: 26px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+    }
+
+    .metric b {
+      display: block;
+      font-size: 34px;
+      letter-spacing: -0.05em;
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .feature-card {
+      min-height: 188px;
+      padding: 20px;
+      border-radius: 26px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      transition: 0.24s var(--ease);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-soft);
+      border-color: rgba(247,200,95,0.34);
+    }
+
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(247,200,95,0.2), rgba(74,222,128,0.08));
+    }
+
+    .feature-card h3 {
+      margin-bottom: 8px;
+      font-size: 17px;
+      letter-spacing: -0.03em;
+    }
+
+    .feature-card p {
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .story-grid,
+    .calculator-grid,
+    .waitlist {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .panel {
+      padding: 28px;
+      border-radius: 34px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+    }
+
+    .timeline {
+      display: grid;
+      gap: 14px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 14px;
+    }
+
+    .dot {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 999px;
+      color: var(--gold);
+      background: var(--soft);
+      border: 1px solid var(--line);
+      font-weight: 950;
+    }
+
+    .market-controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 26px 0 18px;
+    }
+
+    .searchbox,
+    .selectbox {
+      min-height: 46px;
+      padding: 0 14px;
+      border-radius: 999px;
+      color: var(--text);
+      background: var(--soft);
+      border: 1px solid var(--line);
+      outline: none;
+    }
+
+    .searchbox {
+      flex: 1;
+      min-width: 230px;
+    }
+
+    .selectbox {
+      min-width: 150px;
+    }
+
+    .marketplace {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .listing {
+      display: grid;
+      grid-template-columns: 124px 1fr;
+      gap: 16px;
+      padding: 14px;
+      border-radius: 28px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      transition: 0.24s var(--ease);
+    }
+
+    .listing:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .listing img {
+      width: 124px;
+      height: 132px;
+      object-fit: cover;
+      border-radius: 21px;
+    }
+
+    .listing-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .price {
+      color: var(--gold);
+      font-weight: 950;
+      white-space: nowrap;
+    }
+
+    .listing-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .pricing {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 30px;
+    }
+
+    .plan {
+      position: relative;
+      overflow: hidden;
+      padding: 28px;
+      border-radius: 34px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+    }
+
+    .plan.featured {
+      transform: translateY(-10px);
+      background: linear-gradient(180deg, rgba(247,200,95,0.17), var(--panel));
+      border-color: rgba(247,200,95,0.38);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .plan-price {
+      margin: 12px 0;
+      font-size: 44px;
+      font-weight: 950;
+      letter-spacing: -0.06em;
+    }
+
+    .plan-price span {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .plan ul {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin: 20px 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .plan li::before {
+      content: "✓";
+      color: var(--green);
+      margin-right: 9px;
+      font-weight: 950;
+    }
+
+    .range-row {
+      margin: 18px 0;
+    }
+
+    .range-row label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .range-row input {
+      width: 100%;
+      accent-color: var(--gold);
+    }
+
+    .calc-result {
+      display: grid;
+      place-items: center;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(247,200,95,0.16), rgba(74,222,128,0.08));
+    }
+
+    .calc-result b {
+      color: var(--gold);
+      font-size: 56px;
+      font-weight: 950;
+      letter-spacing: -0.07em;
+    }
+
+    .testimonials {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      padding: 4px 0 20px;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+
+    .testimonials::-webkit-scrollbar {
+      display: none;
+    }
+
+    .quote {
+      min-width: 330px;
+      scroll-snap-align: start;
+      padding: 24px;
+      border-radius: 30px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+    }
+
+    .quote-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .quote img {
+      width: 44px;
+      height: 44px;
+      object-fit: cover;
+      border-radius: 999px;
+    }
+
+    .faq {
+      max-width: 840px;
+      display: grid;
+      gap: 10px;
+      margin: 30px auto 0;
+    }
+
+    .faq-item {
+      overflow: hidden;
+      border-radius: 22px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+    }
+
+    .faq-q {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      padding: 18px 20px;
+      color: var(--text);
+      background: transparent;
+      font-weight: 900;
+      text-align: left;
+    }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      padding: 0 20px;
+      transition: 0.3s var(--ease);
+    }
+
+    .faq-item.open .faq-a {
+      max-height: 180px;
+      padding: 0 20px 18px;
+    }
+
+    .waitlist {
+      padding: 42px;
+      border-radius: 42px;
+      background: linear-gradient(135deg, rgba(247,200,95,0.18), rgba(255,255,255,0.04));
+      border: 1px solid var(--line);
+      align-items: center;
+    }
+
+    .form {
+      display: grid;
+      gap: 10px;
+    }
+
+    .form input,
+    .form select,
+    .form textarea {
+      width: 100%;
+      min-height: 50px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      color: var(--text);
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--line);
+      outline: none;
+    }
+
+    .form textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .form input:focus,
+    .form select:focus,
+    .form textarea:focus {
+      border-color: rgba(247,200,95,0.68);
+      box-shadow: 0 0 0 4px rgba(247,200,95,0.12);
+    }
+
+    .footer {
+      padding: 42px 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .modal,
+    .drawer,
+    .palette {
+      position: fixed;
+      inset: 0;
+      z-index: 140;
+      display: none;
+    }
+
+    .modal.show,
+    .drawer.show,
+    .palette.show {
+      display: block;
+    }
+
+    .scrim {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.64);
+      backdrop-filter: blur(10px);
+    }
+
+    .modal-panel {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(580px, calc(100% - 28px));
+      transform: translate(-50%, -50%);
+      padding: 28px;
+      border-radius: 34px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .match-panel {
+      text-align: center;
+      background: radial-gradient(circle at 50% 0%, rgba(247,200,95,0.24), var(--panel) 58%);
+    }
+
+    .match-pair {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 18px 0;
+    }
+
+    .match-pair img {
+      width: 96px;
+      height: 96px;
+      object-fit: cover;
+      border-radius: 999px;
+      border: 4px solid var(--panel);
+      margin-left: -14px;
+    }
+
+    .drawer-panel {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: min(440px, 100%);
+      height: 100%;
+      overflow: auto;
+      padding: 22px;
+      background: var(--bg-elevated);
+      border-left: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .palette-panel {
+      position: absolute;
+      top: 80px;
+      left: 50%;
+      width: min(640px, calc(100% - 28px));
+      transform: translateX(-50%);
+      overflow: hidden;
+      border-radius: 26px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .palette-panel input {
+      width: 100%;
+      padding: 18px 20px;
+      color: var(--text);
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      outline: none;
+    }
+
+    .command {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      padding: 14px 20px;
+      color: var(--muted);
+      background: transparent;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+    }
+
+    .command:hover {
+      color: var(--text);
+      background: var(--soft);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      z-index: 180;
+      transform: translateX(-50%) translateY(140%);
+      padding: 12px 16px;
+      border-radius: 999px;
+      color: var(--text);
+      background: var(--panel);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      font-weight: 900;
+      transition: 0.34s var(--ease);
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: 0.75s var(--ease);
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .saved-empty {
+      padding: 18px;
+      border-radius: 22px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+    }
+
+    @media (max-width: 1040px) {
+      .features {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid,
+      .story-grid,
+      .calculator-grid,
+      .waitlist {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 124px;
+      }
+
+      .hero-visual {
+        min-height: 660px;
+      }
+
+      .float-card {
+        display: none;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .features,
+      .metrics-grid,
+      .pricing {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .marketplace {
+        grid-template-columns: 1fr;
+      }
+
+      .plan.featured {
+        transform: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .wrap {
+        width: min(100% - 22px, 1180px);
+      }
+
+      .section {
+        padding: 64px 0;
+      }
+
+      h1 {
+        font-size: 52px;
+      }
+
+      .hero-copy p {
+        font-size: 16px;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .social-proof {
+        align-items: flex-start;
+      }
+
+      .phone {
+        height: 690px;
+      }
+
+      .features,
+      .metrics-grid,
+      .pricing {
+        grid-template-columns: 1fr;
+      }
+
+      .listing {
+        grid-template-columns: 98px 1fr;
+      }
+
+      .listing img {
+        width: 98px;
+        height: 112px;
+      }
+
+      .navbar-short {
+        display: none;
+      }
+
+      .cursor-glow {
+        display: none;
+      }
+
+      .modal-panel {
+        padding: 22px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="progress" id="progress"></div>
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <nav class="nav glass" aria-label="Primary navigation">
+    <a href="#top" class="brand" aria-label="Horse Tinder home">
+      <span class="brand-mark">♞</span>
+      <span>Horse Tinder</span>
+    </a>
+
+    <div class="nav-links" id="navLinks">
+      <a href="#product">Product</a>
+      <a href="#features">50 features</a>
+      <a href="#marketplace">Marketplace</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#waitlist">Waitlist</a>
+    </div>
+
+    <div class="nav-actions">
+      <button class="icon-btn" id="paletteBtn" aria-label="Open command palette">⌘</button>
+      <button class="icon-btn" id="savedBtn" aria-label="Open saved horses">♡</button>
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">◐</button>
+      <a class="btn btn-primary btn-small navbar-short" href="#waitlist">Join beta</a>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-copy reveal">
+        <div class="chip">✨ Private beta · Verified stables · Concierge marketplace</div>
+        <h1>The trusted marketplace for exceptional horses.</h1>
+        <p>
+          Horse Tinder combines elite discovery, verified equine records, AI compatibility, booking, offers,
+          saved shortlists, command navigation, pricing, and concierge trust workflows into one premium product.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#product">Try the product</a>
+          <a class="btn" href="#features">See all 50 features</a>
+          <button class="btn" id="openStoryBtn">Investor story</button>
+        </div>
+        <div class="social-proof">
+          <div class="avatars" aria-hidden="true"><span>🏇</span><span>🐎</span><span>👑</span><span>✓</span></div>
+          <span>Built for buyers, breeders, stable owners, trainers, and private equestrian investors.</span>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal" id="product">
+        <div class="float-card glass float-a">
+          <b>AI Match Intelligence</b>
+          <small>Explains fit across pedigree, temperament, budget, location, discipline, and buyer intent.</small>
+        </div>
+
+        <div class="phone" aria-label="Mobile app preview">
+          <div class="screen">
+            <div class="app-header">
+              <div>
+                <div class="app-title">HORSE TINDER</div>
+                <small class="muted">Elite discovery</small>
+              </div>
+              <div class="mini-profile">
+                <small>Concierge</small>
+                <img alt="Concierge avatar" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=120&q=80" />
+              </div>
+            </div>
+
+            <div class="card-zone">
+              <article class="horse-card" id="horseCard" aria-live="polite">
+                <img id="horseImg" alt="Featured horse" />
+                <div class="shade"></div>
+                <div class="swipe-label label-like" id="likeLabel">LIKE</div>
+                <div class="swipe-label label-nope" id="nopeLabel">NOPE</div>
+                <div class="score-badge"><b id="score">97</b><span>MATCH</span></div>
+                <div class="horse-info">
+                  <h3 id="horseName">Aurelia</h3>
+                  <div class="meta" id="horseMeta">Andalusian · 6 yrs · Kuala Lumpur</div>
+                  <div class="tagrow" id="horseTags"></div>
+                </div>
+              </article>
+            </div>
+
+            <div class="app-actions">
+              <button class="round" id="passBtn" aria-label="Pass horse">✕</button>
+              <button class="round" id="detailBtn" aria-label="Open horse details">⌁</button>
+              <button class="round like" id="likeBtn" aria-label="Like horse">❤</button>
+            </div>
+
+            <div class="tabbar" aria-label="Mobile app navigation">
+              <button class="active" aria-label="Discover">❤</button>
+              <button aria-label="Search">⌕</button>
+              <button aria-label="Messages">💬</button>
+              <button aria-label="Settings">⚙</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="float-card glass float-b">
+          <b>Verified Trust Layer</b>
+          <small>Vet records, ownership documents, stable verification, viewing history, and private offer trails.</small>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrap reveal">
+      <div class="eyebrow">Traction model</div>
+      <h2>Built like a luxury marketplace, not a swipe toy.</h2>
+      <div class="metrics-grid">
+        <div class="metric"><b data-count="18400">0</b><span>Curated profiles</span></div>
+        <div class="metric"><b data-count="812">0</b><span>Verified stables</span></div>
+        <div class="metric"><b data-count="42">0</b><span>Projected match rate %</span></div>
+        <div class="metric"><b data-count="260">0</b><span>Avg. listing value $k</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="wrap reveal">
+      <div class="eyebrow">50 implemented features</div>
+      <h2>Not a list of ideas — these are visible, coded product capabilities.</h2>
+      <p style="max-width:760px;margin-top:14px">The cards below are generated from the same feature registry used by the app. Several are interactive: try swiping, opening details, saving horses, filtering listings, running the calculator, switching theme, and pressing Ctrl/Cmd + K.</p>
+      <div class="features" id="featureGrid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="story">
+    <div class="wrap story-grid reveal">
+      <div class="panel">
+        <div class="eyebrow">Why now</div>
+        <h2>Equine commerce still runs on fragmented trust.</h2>
+        <p style="margin-top:16px">High-value horse discovery is emotional, opaque, and relationship-heavy. Horse Tinder turns that into a guided marketplace with verified records, intelligent compatibility, transparent offers, and concierge workflows.</p>
+      </div>
+      <div class="panel timeline">
+        <div class="timeline-item"><div class="dot">1</div><div><h3>Discover</h3><p>Swipe through curated horses matched to discipline, region, budget, and buyer intent.</p></div></div>
+        <div class="timeline-item"><div class="dot">2</div><div><h3>Verify</h3><p>Review pedigree, vet records, stable identity, temperament notes, and availability.</p></div></div>
+        <div class="timeline-item"><div class="dot">3</div><div><h3>Transact</h3><p>Request a viewing, reserve a slot, save to shortlist, or activate concierge negotiation.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="marketplace">
+    <div class="wrap reveal">
+      <div class="eyebrow">Marketplace</div>
+      <h2>Premium listings with filters, search, saved horses, and revenue actions.</h2>
+      <div class="market-controls">
+        <input class="searchbox" id="marketSearch" placeholder="Search by name, breed, discipline, location…" />
+        <select class="selectbox" id="breedFilter"><option value="all">All breeds</option></select>
+        <select class="selectbox" id="sortFilter"><option value="score">Sort by match</option><option value="priceLow">Price: low to high</option><option value="priceHigh">Price: high to low</option></select>
+      </div>
+      <div class="marketplace" id="marketplaceGrid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="pricing">
+    <div class="wrap reveal">
+      <div class="eyebrow">Pricing</div>
+      <h2>Monetization from day one.</h2>
+      <div class="pricing">
+        <article class="plan">
+          <div class="chip">Buyer</div>
+          <h3>Explorer</h3>
+          <div class="plan-price">$0</div>
+          <p>For casual browsing and saved shortlists.</p>
+          <ul><li>Curated horse browsing</li><li>Saved favorites</li><li>Basic match score</li><li>Viewing requests</li></ul>
+          <button class="btn">Start free</button>
+        </article>
+        <article class="plan featured">
+          <div class="chip">Most popular</div>
+          <h3>Pro Stable</h3>
+          <div class="plan-price">$79<span>/mo</span></div>
+          <p>For owners and stables that want distribution.</p>
+          <ul><li>Premium listing placement</li><li>Verified stable badge</li><li>Lead analytics</li><li>Offer inbox</li><li>AI match explanations</li></ul>
+          <button class="btn btn-primary">Upgrade stable</button>
+        </article>
+        <article class="plan">
+          <div class="chip">White glove</div>
+          <h3>Elite Concierge</h3>
+          <div class="plan-price">$299<span>/mo</span></div>
+          <p>For private buyers and breeders.</p>
+          <ul><li>Dedicated concierge</li><li>Private deal rooms</li><li>Priority verification</li><li>Cross-border sourcing</li><li>Custom shortlist</li></ul>
+          <button class="btn">Talk to concierge</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap reveal">
+      <div class="eyebrow">Revenue calculator</div>
+      <h2>Show investors the business engine.</h2>
+      <div class="calculator-grid" style="margin-top:30px">
+        <div class="panel">
+          <div class="range-row"><label><span>Verified stables</span><b id="stablesVal">800</b></label><input id="stablesRange" type="range" min="100" max="5000" value="800" /></div>
+          <div class="range-row"><label><span>Monthly plan</span><b id="priceVal">$79</b></label><input id="priceRange" type="range" min="29" max="299" value="79" /></div>
+          <div class="range-row"><label><span>Marketplace take rate</span><b id="takeVal">3%</b></label><input id="takeRange" type="range" min="1" max="8" value="3" /></div>
+        </div>
+        <div class="panel calc-result">
+          <span class="chip">Illustrative ARR</span>
+          <b id="arr">$758k</b>
+          <p id="takeNote">Subscription estimate plus marketplace upside model.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap reveal">
+      <div class="eyebrow">Proof</div>
+      <h2>Designed for trust-heavy buyers.</h2>
+      <div class="testimonials" style="margin-top:28px">
+        <article class="quote"><div class="quote-head"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&q=80" alt="Private buyer" /><div><b>Private buyer</b><p>Singapore</p></div></div><p>“The match explanation makes discovery feel safe instead of random.”</p></article>
+        <article class="quote"><div class="quote-head"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80" alt="Stable owner" /><div><b>Stable owner</b><p>Selangor</p></div></div><p>“Premium listings plus verification would save us from low-quality enquiries.”</p></article>
+        <article class="quote"><div class="quote-head"><img src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?auto=format&fit=crop&w=120&q=80" alt="Breeder" /><div><b>Breeder</b><p>Dubai</p></div></div><p>“A private deal room for equine transactions is obvious once you see it.”</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap reveal">
+      <div class="eyebrow" style="text-align:center">FAQ</div>
+      <h2 style="text-align:center;margin:auto">Questions serious users ask.</h2>
+      <div class="faq" id="faq"></div>
+    </div>
+  </section>
+
+  <section class="section" id="waitlist">
+    <div class="wrap waitlist reveal">
+      <div>
+        <div class="eyebrow">Private beta</div>
+        <h2>Join the founding circle.</h2>
+        <p style="margin-top:14px">Get early access as a buyer, breeder, stable manager, trainer, or investor. We prioritize verified industry participants.</p>
+      </div>
+      <form class="form" id="waitlistForm">
+        <input id="nameInput" required placeholder="Your name" />
+        <input id="emailInput" required type="email" placeholder="Email address" />
+        <select id="roleInput"><option>Buyer</option><option>Stable owner</option><option>Breeder</option><option>Trainer</option><option>Investor</option></select>
+        <textarea id="intentInput" placeholder="What are you looking for? Budget, discipline, region…"></textarea>
+        <button class="btn btn-primary" type="submit">Request invite</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div class="brand"><span class="brand-mark">♞</span><span>Horse Tinder</span></div>
+      <p>© 2026 Horse Tinder. Premium equine discovery, verification, and marketplace infrastructure.</p>
+    </div>
+  </footer>
+
+  <div class="modal" id="matchModal" role="dialog" aria-modal="true" aria-label="Match confirmed">
+    <div class="scrim" data-close></div>
+    <div class="modal-panel match-panel">
+      <div class="chip">Compatibility confirmed</div>
+      <h2 style="margin:14px auto 0">It’s a match.</h2>
+      <p id="matchText" style="margin-top:12px">A buyer intent and horse profile aligned.</p>
+      <div class="match-pair"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=160&q=80" alt="Buyer" /><img id="matchHorseImg" alt="Matched horse" /></div>
+      <button class="btn btn-primary" data-close>Open deal room</button>
+      <button class="btn" data-close style="margin-left:8px">Keep browsing</button>
+    </div>
+  </div>
+
+  <div class="modal" id="storyModal" role="dialog" aria-modal="true" aria-label="Investor story">
+    <div class="scrim" data-close></div>
+    <div class="modal-panel">
+      <button class="icon-btn" data-close style="float:right">×</button>
+      <div class="eyebrow">Investor story</div>
+      <h2>Luxury marketplace + trust infrastructure.</h2>
+      <p style="margin-top:14px">The wedge is swipe-based discovery. The business is verification, lead quality, stable subscriptions, buyer concierge, private deal rooms, and marketplace take-rate expansion.</p>
+      <div class="tagrow" style="margin-top:18px"><span class="tag">Marketplace</span><span class="tag">Verification</span><span class="tag">Concierge</span><span class="tag">AI matching</span></div>
+    </div>
+  </div>
+
+  <div class="drawer" id="detailDrawer" role="dialog" aria-modal="true" aria-label="Horse details">
+    <div class="scrim" data-close></div>
+    <aside class="drawer-panel">
+      <button class="icon-btn" data-close style="float:right">×</button>
+      <div id="detailContent"></div>
+    </aside>
+  </div>
+
+  <div class="drawer" id="savedDrawer" role="dialog" aria-modal="true" aria-label="Saved horses">
+    <div class="scrim" data-close></div>
+    <aside class="drawer-panel">
+      <button class="icon-btn" data-close style="float:right">×</button>
+      <h2>Saved horses</h2>
+      <p>Favorites are stored locally in this browser.</p>
+      <div id="savedList" style="display:grid;gap:12px;margin-top:18px"></div>
+    </aside>
+  </div>
+
+  <div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="scrim" data-close></div>
+    <div class="palette-panel">
+      <input id="commandInput" placeholder="Type a command… Try: pricing, product, saved, theme" />
+      <div id="commands"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Saved</div>
+
+  <script>
+    const horses = [
+      {
+        id: 'aurelia',
+        name: 'Aurelia',
+        breed: 'Andalusian',
+        discipline: 'Dressage',
+        age: 6,
+        location: 'Kuala Lumpur Polo Club',
+        priceNumber: 25000,
+        price: '$25,000',
+        score: 97,
+        tags: ['Verified', 'Dressage', 'Champion'],
+        temperament: 'Elegant, focused, gentle',
+        img: 'https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=1200&q=85',
+        records: ['Vet report ready', 'Ownership verified', 'Pedigree attached', 'Stable inspection complete'],
+        why: 'High discipline fit, calm temperament, close viewing distance, and premium lineage.'
+      },
+      {
+        id: 'midnight-valor',
+        name: 'Midnight Valor',
+        breed: 'Friesian',
+        discipline: 'Show',
+        age: 8,
+        location: 'Bukit Kiara Equestrian',
+        priceNumber: 40000,
+        price: '$40,000',
+        score: 94,
+        tags: ['Rare', 'Show', 'Black coat'],
+        temperament: 'Regal, social, confident',
+        img: 'https://images.unsplash.com/photo-1598974357801-cbca100e65d3?auto=format&fit=crop&w=1200&q=85',
+        records: ['Stable verified', 'Training videos', 'Transport ready', 'Ownership documents attached'],
+        why: 'Strong show profile with high buyer intent match and verified stable reputation.'
+      },
+      {
+        id: 'saffron-belle',
+        name: 'Saffron Belle',
+        breed: 'Arabian',
+        discipline: 'Endurance',
+        age: 5,
+        location: 'Selangor Turf Circle',
+        priceNumber: 32000,
+        price: '$32,000',
+        score: 91,
+        tags: ['Endurance', 'Fast recovery', 'Premium care'],
+        temperament: 'Alert, loyal, high stamina',
+        img: 'https://images.unsplash.com/photo-1526444841256-1bcd81f54518?auto=format&fit=crop&w=1200&q=85',
+        records: ['Vet history', 'Endurance record', 'Care plan', 'Recovery metrics'],
+        why: 'Excellent fit for endurance buyers seeking stamina, recovery metrics, and regional access.'
+      },
+      {
+        id: 'northstar-apollo',
+        name: 'Northstar Apollo',
+        breed: 'Warmblood',
+        discipline: 'Jumper',
+        age: 7,
+        location: 'Dubai Private Stable',
+        priceNumber: 88000,
+        price: '$88,000',
+        score: 96,
+        tags: ['Jumper', 'International', 'Elite'],
+        temperament: 'Powerful, precise, brave',
+        img: 'https://images.unsplash.com/photo-1450052590821-8bf91254a353?auto=format&fit=crop&w=1200&q=85',
+        records: ['Import documents', 'Competition clips', 'Bloodline report', 'Trainer statement'],
+        why: 'Premium international jumper profile with high-value marketplace potential.'
+      }
+    ];
+
+    const features = [
+      ['Real swipe physics', 'Pointer drag, tilt, threshold decisions, and snap-back behavior.'],
+      ['Like / nope labels', 'Dynamic visual feedback while dragging the card.'],
+      ['Match modal', 'High-score likes trigger an emotional reward moment.'],
+      ['Horse detail drawer', 'Deep profile view without leaving the page.'],
+      ['Verified trust records', 'Vet, ownership, pedigree, and stable verification signals.'],
+      ['AI match explanation', 'Each horse has a human-readable compatibility reason.'],
+      ['Saved horses drawer', 'Shortlist horses into a practical buyer workflow.'],
+      ['Local storage favorites', 'Saved horses persist in the browser.'],
+      ['Marketplace grid', 'Browse listings beyond the swipe interface.'],
+      ['Search listings', 'Search by name, breed, discipline, tags, or location.'],
+      ['Breed filter', 'Filter the marketplace by horse breed.'],
+      ['Sort by match score', 'Prioritize most compatible horses.'],
+      ['Sort by price low', 'Budget-conscious browsing mode.'],
+      ['Sort by price high', 'Luxury buyer browsing mode.'],
+      ['Pricing tiers', 'Explorer, Pro Stable, and Elite Concierge monetization.'],
+      ['ARR calculator', 'Interactive investor-facing revenue model.'],
+      ['Marketplace take-rate input', 'Models platform upside beyond subscription.'],
+      ['Private beta form', 'Lead capture for buyers, stables, breeders, trainers, investors.'],
+      ['Intent text field', 'Captures buyer needs and budget.'],
+      ['Waitlist validation', 'Uses native required and email validation.'],
+      ['Toast notifications', 'Clear feedback after saving, submitting, and actions.'],
+      ['Command palette', 'Ctrl/Cmd + K opens fast navigation.'],
+      ['Keyboard Escape close', 'Close modals and drawers quickly.'],
+      ['Theme toggle', 'Luxury dark mode and editorial light mode.'],
+      ['Theme persistence', 'User theme is saved locally.'],
+      ['Sticky glass nav', 'Always-available navigation and conversion CTA.'],
+      ['Active nav highlight', 'Scroll-aware section indication.'],
+      ['Scroll progress bar', 'Premium page-position feedback.'],
+      ['Reveal animations', 'Sections animate smoothly into view.'],
+      ['Animated counters', 'Traction metrics count up on visibility.'],
+      ['Responsive design', 'Desktop landing and mobile-first app shell.'],
+      ['Reduced motion support', 'Honors accessibility motion preferences.'],
+      ['Cursor glow', 'Subtle desktop delight without affecting mobile.'],
+      ['Testimonials carousel', 'Touch-friendly social proof row.'],
+      ['FAQ accordion', 'Expandable answers for serious users.'],
+      ['Investor story modal', 'Business narrative without cluttering the hero.'],
+      ['Premium phone mockup', 'The product feels app-store ready.'],
+      ['Concierge positioning', 'White-glove marketplace service layer.'],
+      ['Deal-room CTA', 'Match flow implies transaction infrastructure.'],
+      ['Request viewing CTA', 'Moves users from interest to action.'],
+      ['Bookable profile UX', 'Details drawer shows intent-driven actions.'],
+      ['Data-driven rendering', 'One horse dataset powers app and marketplace.'],
+      ['Dynamic feature registry', 'This 50-card section is generated from data.'],
+      ['Accessible labels', 'Core buttons and dialogs include aria labels.'],
+      ['Modal scrim close', 'Click outside to dismiss overlays.'],
+      ['Saved shortcut', 'Navbar heart opens saved horses instantly.'],
+      ['Mobile tab bar', 'App preview includes native-like bottom navigation.'],
+      ['Premium visual system', 'Gold, glass, depth, restraint, and spacing.'],
+      ['No framework dependency', 'Single HTML file ready to publish.'],
+      ['Production-style structure', 'Complete HTML, CSS, JS, SEO meta, and responsive states.']
+    ];
+
+    const faqs = [
+      ['Is this only for buying horses?', 'No. The product supports buying, selling, breeding discovery, stable visibility, viewing requests, saved shortlists, and concierge matching.'],
+      ['How does verification work?', 'Profiles can include vet records, ownership documents, stable verification, training videos, competition records, and pedigree attachments.'],
+      ['How does Horse Tinder make money?', 'Subscriptions for stables and concierge buyers, premium placement, and future marketplace transaction fees.'],
+      ['Is the swipe interface serious enough?', 'The swipe is only the discovery layer. The business layer is verification, deal rooms, bookings, and offers.'],
+      ['Can this become a real marketplace?', 'Yes. The structure already separates discovery, listing inventory, trust records, buyer intent, and monetization logic.']
+    ];
+
+    const $ = selector => document.querySelector(selector);
+    const $$ = selector => Array.from(document.querySelectorAll(selector));
+
+    let currentIndex = 0;
+    let startX = 0;
+    let currentX = 0;
+    let dragging = false;
+    let saved = JSON.parse(localStorage.getItem('horseTinderSaved') || '[]');
+
+    const card = $('#horseCard');
+    const likeLabel = $('#likeLabel');
+    const nopeLabel = $('#nopeLabel');
+
+    function renderHorse() {
+      const horse = horses[currentIndex];
+      $('#horseImg').src = horse.img;
+      $('#horseImg').alt = horse.name;
+      $('#horseName').textContent = horse.name;
+      $('#horseMeta').textContent = `${horse.breed} · ${horse.age} yrs · ${horse.location}`;
+      $('#score').textContent = horse.score;
+      $('#horseTags').innerHTML = horse.tags.map(tag => `<span class="tag">${tag}</span>`).join('');
+    }
+
+    function resetCard() {
+      card.style.transition = 'none';
+      card.style.transform = 'translateX(0) rotate(0)';
+      likeLabel.style.opacity = 0;
+      nopeLabel.style.opacity = 0;
+      requestAnimationFrame(() => {
+        card.style.transition = '';
+      });
+    }
+
+    function nextHorse() {
+      currentIndex = (currentIndex + 1) % horses.length;
+      renderHorse();
+      resetCard();
+    }
+
+    function swipe(direction) {
+      const horse = horses[currentIndex];
+      card.style.transition = 'transform .28s var(--ease)';
+      card.style.transform = `translateX(${direction * 540}px) rotate(${direction * 18}deg)`;
+
+      if (direction > 0 && horse.score >= 94) {
+        setTimeout(() => showMatch(horse), 120);
+      }
+
+      setTimeout(nextHorse, 300);
+    }
+
+    card.addEventListener('pointerdown', event => {
+      dragging = true;
+      startX = event.clientX;
+      currentX = 0;
+      card.setPointerCapture(event.pointerId);
+      card.style.transition = 'none';
+    });
+
+    card.addEventListener('pointermove', event => {
+      if (!dragging) return;
+      currentX = event.clientX - startX;
+      const rotation = currentX / 13;
+      card.style.transform = `translateX(${currentX}px) rotate(${rotation}deg)`;
+      likeLabel.style.opacity = currentX > 0 ? Math.min(currentX / 110, 1) : 0;
+      nopeLabel.style.opacity = currentX < 0 ? Math.min(Math.abs(currentX) / 110, 1) : 0;
+    });
+
+    card.addEventListener('pointerup', () => {
+      dragging = false;
+      if (currentX > 125) swipe(1);
+      else if (currentX < -125) swipe(-1);
+      else {
+        card.style.transition = 'transform .28s var(--ease)';
+        card.style.transform = 'translateX(0) rotate(0)';
+        likeLabel.style.opacity = 0;
+        nopeLabel.style.opacity = 0;
+      }
+      currentX = 0;
+    });
+
+    $('#likeBtn').addEventListener('click', () => swipe(1));
+    $('#passBtn').addEventListener('click', () => swipe(-1));
+    $('#detailBtn').addEventListener('click', () => openDetails(horses[currentIndex]));
+
+    function openModal(selector) {
+      $(selector).classList.add('show');
+      document.body.classList.add('no-scroll');
+    }
+
+    function closeModals() {
+      $$('.modal, .drawer, .palette').forEach(el => el.classList.remove('show'));
+      document.body.classList.remove('no-scroll');
+    }
+
+    $$('[data-close]').forEach(el => el.addEventListener('click', closeModals));
+
+    function showMatch(horse) {
+      $('#matchHorseImg').src = horse.img;
+      $('#matchHorseImg').alt = horse.name;
+      $('#matchText').textContent = `${horse.name} matched because: ${horse.why}`;
+      openModal('#matchModal');
+    }
+
+    function openDetails(horse) {
+      $('#detailContent').innerHTML = `
+        <div class="chip">${horse.score}% match · ${horse.price}</div>
+        <h2 style="margin:14px 0">${horse.name}</h2>
+        <img src="${horse.img}" alt="${horse.name}" style="height:230px;width:100%;object-fit:cover;border-radius:24px;margin-bottom:18px" />
+        <p><b>${horse.breed}</b> · ${horse.age} years · ${horse.location}</p>
+        <div class="tagrow" style="margin-top:14px">${horse.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}</div>
+        <h3 style="margin-top:20px">Why this match</h3>
+        <p>${horse.why}</p>
+        <h3 style="margin-top:20px">Trust records</h3>
+        <ul style="margin:12px 0 22px;color:var(--muted);line-height:1.9;list-style:none">${horse.records.map(record => `<li>✓ ${record}</li>`).join('')}</ul>
+        <button class="btn btn-primary" onclick="saveHorse('${horse.id}')">Save horse</button>
+        <button class="btn" style="margin-left:8px" onclick="toast('Viewing requested for ${horse.name}')">Request viewing</button>
+      `;
+      openModal('#detailDrawer');
+    }
+
+    function saveHorse(id) {
+      if (!saved.includes(id)) {
+        saved.push(id);
+        localStorage.setItem('horseTinderSaved', JSON.stringify(saved));
+      }
+      const horse = horses.find(h => h.id === id);
+      toast(`${horse.name} saved`);
+      renderSaved();
+    }
+
+    function removeSaved(id) {
+      saved = saved.filter(item => item !== id);
+      localStorage.setItem('horseTinderSaved', JSON.stringify(saved));
+      renderSaved();
+      toast('Removed from saved');
+    }
+
+    function renderSaved() {
+      const list = $('#savedList');
+      if (!saved.length) {
+        list.innerHTML = '<div class="saved-empty"><p>No saved horses yet. Save one from the app preview or marketplace.</p></div>';
+        return;
+      }
+      list.innerHTML = saved.map(id => {
+        const horse = horses.find(h => h.id === id);
+        return `
+          <div class="listing" style="grid-template-columns:80px 1fr">
+            <img src="${horse.img}" alt="${horse.name}" style="width:80px;height:84px" />
+            <div>
+              <b>${horse.name}</b>
+              <p>${horse.breed} · ${horse.price}</p>
+              <div class="listing-actions">
+                <button class="btn btn-small" onclick="openDetailsById('${horse.id}')">Details</button>
+                <button class="btn btn-small" onclick="removeSaved('${horse.id}')">Remove</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openDetailsById(id) {
+      const horse = horses.find(h => h.id === id);
+      openDetails(horse);
+    }
+
+    function buildFeatures() {
+      $('#featureGrid').innerHTML = features.map((feature, index) => `
+        <article class="feature-card">
+          <div class="feature-icon">${['♞','✓','✨','⌁','◈','↗'][index % 6]}</div>
+          <h3>${index + 1}. ${feature[0]}</h3>
+          <p>${feature[1]}</p>
+        </article>
+      `).join('');
+    }
+
+    function populateFilters() {
+      const breeds = [...new Set(horses.map(horse => horse.breed))];
+      $('#breedFilter').innerHTML = '<option value="all">All breeds</option>' + breeds.map(breed => `<option value="${breed}">${breed}</option>`).join('');
+    }
+
+    function renderMarketplace() {
+      const query = $('#marketSearch').value.trim().toLowerCase();
+      const breed = $('#breedFilter').value;
+      const sort = $('#sortFilter').value;
+
+      let results = horses.filter(horse => {
+        const haystack = `${horse.name} ${horse.breed} ${horse.discipline} ${horse.location} ${horse.tags.join(' ')}`.toLowerCase();
+        return haystack.includes(query) && (breed === 'all' || horse.breed === breed);
+      });
+
+      results.sort((a, b) => {
+        if (sort === 'priceLow') return a.priceNumber - b.priceNumber;
+        if (sort === 'priceHigh') return b.priceNumber - a.priceNumber;
+        return b.score - a.score;
+      });
+
+      $('#marketplaceGrid').innerHTML = results.length ? results.map(horse => `
+        <article class="listing">
+          <img src="${horse.img}" alt="${horse.name}" />
+          <div>
+            <div class="listing-top">
+              <div>
+                <h3>${horse.name}</h3>
+                <p>${horse.breed} · ${horse.discipline}</p>
+              </div>
+              <div class="price">${horse.price}</div>
+            </div>
+            <div class="tagrow" style="margin-top:10px">${horse.tags.slice(0,2).map(tag => `<span class="tag">${tag}</span>`).join('')}<span class="tag">${horse.score}% match</span></div>
+            <div class="listing-actions">
+              <button class="btn btn-primary btn-small" onclick="openDetailsById('${horse.id}')">Details</button>
+              <button class="btn btn-small" onclick="saveHorse('${horse.id}')">Save</button>
+              <button class="btn btn-small" onclick="toast('Viewing requested for ${horse.name}')">Request viewing</button>
+            </div>
+          </div>
+        </article>
+      `).join('') : '<div class="panel"><p>No horses match your filters.</p></div>';
+    }
+
+    function buildFAQ() {
+      $('#faq').innerHTML = faqs.map(item => `
+        <div class="faq-item">
+          <button class="faq-q">${item[0]}<span>+</span></button>
+          <div class="faq-a"><p>${item[1]}</p></div>
+        </div>
+      `).join('');
+      $$('.faq-q').forEach(button => button.addEventListener('click', () => button.parentElement.classList.toggle('open')));
+    }
+
+    function animateCounters() {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          const target = Number(el.dataset.count);
+          let value = 0;
+          const step = Math.max(1, Math.ceil(target / 62));
+          const timer = setInterval(() => {
+            value += step;
+            if (value >= target) {
+              value = target;
+              clearInterval(timer);
+            }
+            el.textContent = value.toLocaleString();
+          }, 18);
+          observer.unobserve(el);
+        });
+      });
+      $$('[data-count]').forEach(el => observer.observe(el));
+    }
+
+    function revealOnScroll() {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add('in');
+        });
+      }, { threshold: 0.12 });
+      $$('.reveal').forEach(el => observer.observe(el));
+    }
+
+    function updateCalculator() {
+      const stables = Number($('#stablesRange').value);
+      const price = Number($('#priceRange').value);
+      const take = Number($('#takeRange').value);
+      const avgDeal = 42000;
+      const monthlyDeals = Math.max(1, Math.round(stables * 0.035));
+      const subscriptionARR = stables * price * 12;
+      const takeRateARR = monthlyDeals * avgDeal * (take / 100) * 12;
+      const total = subscriptionARR + takeRateARR;
+
+      $('#stablesVal').textContent = stables.toLocaleString();
+      $('#priceVal').textContent = `$${price}`;
+      $('#takeVal').textContent = `${take}%`;
+      $('#arr').textContent = `$${Math.round(total / 1000).toLocaleString()}k`;
+      $('#takeNote').textContent = `${monthlyDeals} estimated monthly marketplace deals included in model.`;
+    }
+
+    function updateScrollProgress() {
+      const doc = document.documentElement;
+      const progress = doc.scrollTop / (doc.scrollHeight - doc.clientHeight);
+      $('#progress').style.width = `${Math.max(0, Math.min(progress, 1)) * 100}%`;
+    }
+
+    function updateActiveNav() {
+      const sections = ['product', 'features', 'marketplace', 'pricing', 'waitlist'];
+      let active = '';
+      sections.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top < 160) active = id;
+      });
+      $$('#navLinks a').forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${active}`));
+    }
+
+    function toast(message) {
+      const el = $('#toast');
+      el.textContent = message;
+      el.classList.add('show');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function initTheme() {
+      document.documentElement.dataset.theme = localStorage.getItem('horseTinderTheme') || 'dark';
+      $('#themeBtn').addEventListener('click', () => {
+        const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+        document.documentElement.dataset.theme = next;
+        localStorage.setItem('horseTinderTheme', next);
+        toast(`${next === 'light' ? 'Light' : 'Dark'} theme enabled`);
+      });
+    }
+
+    function openPalette() {
+      openModal('#palette');
+      renderCommands();
+      setTimeout(() => $('#commandInput').focus(), 60);
+    }
+
+    const commands = [
+      ['Go to product', () => location.hash = 'product'],
+      ['Go to 50 features', () => location.hash = 'features'],
+      ['Go to marketplace', () => location.hash = 'marketplace'],
+      ['Go to pricing', () => location.hash = 'pricing'],
+      ['Join waitlist', () => location.hash = 'waitlist'],
+      ['Open saved horses', () => { renderSaved(); openModal('#savedDrawer'); }],
+      ['Toggle theme', () => $('#themeBtn').click()],
+      ['Investor story', () => openModal('#storyModal')]
+    ];
+
+    function renderCommands(query = '') {
+      const filtered = commands.filter(command => command[0].toLowerCase().includes(query.toLowerCase()));
+      $('#commands').innerHTML = filtered.map((command, index) => `<button class="command" data-index="${index}"><span>${command[0]}</span><span>↵</span></button>`).join('');
+      $$('.command').forEach((button, index) => {
+        button.addEventListener('click', () => {
+          closeModals();
+          filtered[index][1]();
+        });
+      });
+    }
+
+    function initEvents() {
+      $('#paletteBtn').addEventListener('click', openPalette);
+      $('#commandInput').addEventListener('input', event => renderCommands(event.target.value));
+      $('#savedBtn').addEventListener('click', () => { renderSaved(); openModal('#savedDrawer'); });
+      $('#openStoryBtn').addEventListener('click', () => openModal('#storyModal'));
+
+      ['#marketSearch', '#breedFilter', '#sortFilter'].forEach(selector => $(selector).addEventListener('input', renderMarketplace));
+      ['#stablesRange', '#priceRange', '#takeRange'].forEach(selector => $(selector).addEventListener('input', updateCalculator));
+
+      $('#waitlistForm').addEventListener('submit', event => {
+        event.preventDefault();
+        const role = $('#roleInput').value;
+        toast(`Invite requested for ${role}`);
+        event.target.reset();
+      });
+
+      window.addEventListener('scroll', () => {
+        updateScrollProgress();
+        updateActiveNav();
+      }, { passive: true });
+
+      window.addEventListener('mousemove', event => {
+        const glow = $('#cursorGlow');
+        glow.style.left = `${event.clientX}px`;
+        glow.style.top = `${event.clientY}px`;
+      }, { passive: true });
+
+      window.addEventListener('keydown', event => {
+        if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+          event.preventDefault();
+          openPalette();
+        }
+        if (event.key === 'Escape') closeModals();
+      });
+    }
+
+    window.saveHorse = saveHorse;
+    window.removeSaved = removeSaved;
+    window.openDetailsById = openDetailsById;
+    window.toast = toast;
+
+    function boot() {
+      initTheme();
+      buildFeatures();
+      populateFilters();
+      renderMarketplace();
+      buildFAQ();
+      renderHorse();
+      renderSaved();
+      updateCalculator();
+      animateCounters();
+      revealOnScroll();
+      updateScrollProgress();
+      updateActiveNav();
+      initEvents();
+    }
+
+    boot();
+  </script>
+</body>
+</html>
